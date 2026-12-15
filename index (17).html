@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Networks (35021C09) | B.E. CSE (AIML) III/VI/B | AVIT</title>
+<meta name="description" content="Course homepage for Computer Networks (35021C09), B.E. CSE (AIML) VI Semester, Section B, AVIT, Even Semester 2026-27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B3C49;--teal:#0B7A75;--saffron:#E07B16;--saffron-dark:#A85A0C;--ice:#EAF3F4;--ink:#1B2631;--muted:#4A5A66;--line:#C9DADD;--white:#fff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;font-family:"Noto Sans","Noto Sans Tamil",system-ui,sans-serif;color:var(--ink);background:#F7FAFA;line-height:1.6;font-size:16px}
+  [lang="ta"], .ta{font-family:"Noto Sans Tamil","Noto Sans",sans-serif}
+  a{color:var(--teal)} a:hover{color:var(--navy)}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--saffron);color:#000;padding:8px 14px;z-index:100}
+  .skip:focus{left:8px}
+  header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .bar{max-width:1150px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .brand{font-weight:700;font-size:1rem;color:#fff;text-decoration:none;white-space:nowrap}
+  .brand span{color:#FFC27A}
+  nav{flex:1;overflow-x:auto}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+  nav a{display:block;color:#fff;text-decoration:none;padding:10px 10px;border-radius:6px;font-size:.92rem;white-space:nowrap;min-height:44px}
+  nav a:hover,nav a:focus{background:rgba(255,255,255,.15);color:#fff}
+  .lang{background:var(--saffron);color:#000;border:0;border-radius:20px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;font-family:inherit}
+  .hero{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;padding:48px 16px 40px}
+  .hero .in{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center}
+  .hero h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:.2em 0;line-height:1.2}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 12px;font-size:.88rem}
+  .fac{background:#fff;color:var(--ink);border-radius:14px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .fac h2{margin:0 0 4px;font-size:1.15rem;color:var(--navy)}
+  .avatar{width:56px;height:56px;border-radius:50%;background:var(--saffron);color:#000;display:grid;place-items:center;font-weight:700;font-size:1.3rem;float:left;margin-right:12px}
+  .banner{max-width:1150px;margin:-20px auto 0;position:relative;z-index:2;padding:0 16px}
+  .banner div{background:#FFF4E5;border:2px solid var(--saffron);border-radius:12px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .banner strong{color:var(--saffron-dark)}
+  main{max-width:1150px;margin:auto;padding:8px 16px 40px}
+  section{padding:36px 0 8px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2.sec{font-size:1.6rem;color:var(--navy);margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 6px;color:var(--navy);font-size:1.08rem}
+  .unit-no{display:inline-block;background:var(--teal);color:#fff;border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+  .links{list-style:none;padding:0;margin:10px 0 0}
+  .links li{margin:6px 0}
+  .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600}
+  .ico{width:30px;height:30px;border-radius:50%;background:var(--ice);display:grid;place-items:center;font-size:.95rem}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
+  caption{text-align:left;padding:10px 12px;font-weight:700;color:var(--navy)}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600;position:sticky;top:0}
+  tbody tr:nth-child(even){background:#F4F9F9}
+  tr.exam td{background:#FFF4E5;font-weight:600}
+  .lvl{font-weight:700;text-align:center}
+  .S{background:#0B7A75;color:#fff}.M{background:#A9D6D3}.L{background:#EAF3F4}
+  .bloom{display:inline-block;border-radius:12px;padding:1px 10px;font-size:.82rem;font-weight:700;background:var(--saffron);color:#000}
+  .tt td.cls{background:#D6EFEC;font-weight:600}
+  .tt td.lab{background:#FDE6CC;font-weight:600}
+  .tt td.ast{background:#E6E0F2;font-weight:600}
+  .note{background:var(--ice);border-radius:10px;padding:12px 16px;font-size:.93rem}
+  .ta-unit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .ta-unit h3{margin:0 0 6px;color:var(--teal)}
+  .draft{display:inline-block;background:#FFF4E5;border:1px solid var(--saffron);color:var(--saffron-dark);border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:700}
+  footer{background:var(--navy);color:#DDE9EB;text-align:center;padding:22px 16px;font-size:.9rem}
+  footer a{color:#FFC27A}
+  @media (max-width:820px){.hero .in{grid-template-columns:1fr}.brand{display:none}}
+  @media (max-width:480px){body{font-size:15px}h2.sec{font-size:1.35rem}}
+  @media print{header.top,.lang,.banner{display:none}.hero{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home">CN <span>35021C09</span></a>
+    <nav aria-label="Course sections">
+      <ul>
+        <li><a href="#home" data-en="Home" data-ta="முகப்பு">Home</a></li>
+        <li><a href="#outcomes" data-en="Outcomes" data-ta="கற்றல் விளைவுகள்">Outcomes</a></li>
+        <li><a href="#workplan" data-en="Work Plan" data-ta="பணித் திட்டம்">Work Plan</a></li>
+        <li><a href="#calendar" data-en="Calendar" data-ta="நாட்காட்டி">Calendar</a></li>
+        <li><a href="#materials" data-en="Materials" data-ta="பாடப் பொருட்கள்">Materials</a></li>
+        <li><a href="#labs" data-en="Labs" data-ta="ஆய்வகம்">Labs</a></li>
+        <li><a href="#tamil" data-en="Tamil Corner" data-ta="தமிழ் மூலை">Tamil Corner</a></li>
+        <li><a href="#assessment" data-en="Assessment" data-ta="மதிப்பீடு">Assessment</a></li>
+        <li><a href="#contact" data-en="Contact" data-ta="தொடர்பு">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-pressed="false" aria-label="Switch headings to Tamil">தமிழ்</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+  <div class="in">
+    <div>
+      <p style="margin:0;opacity:.9">Aarupadai Veedu Institute of Technology · Vinayaka Mission's Research Foundation (DU) · Dept. of CSE</p>
+      <h1>Computer Networks <span style="font-weight:400">(Theory &amp; Practicals)</span></h1>
+      <p style="font-size:1.1rem;margin:0" data-en="Trace every bit, from your socket to the server and back." data-ta="ஒவ்வொரு பிட்டையும் உங்கள் Socket-இலிருந்து Server வரை பின்தொடருங்கள்.">Trace every bit, from your socket to the server and back.</p>
+      <div class="chips">
+        <span class="chip">35021C09</span><span class="chip">B.E. CSE (AIML)</span><span class="chip">III Year · VI Sem · Section B</span>
+        <span class="chip">L-T-P-C 3-0-2-4</span><span class="chip">Category: CC</span><span class="chip">Even Semester 2026–27</span>
+      </div>
+    </div>
+    <aside class="fac" aria-label="Faculty">
+      <div class="avatar" aria-hidden="true">PA</div>
+      <h2>Dr. S. Pitchumani Angayarkanni</h2>
+      <p style="margin:0">Professor, Dept. of CSE · Course faculty (Theory &amp; Lab)</p>
+      <p style="margin:8px 0 0;clear:both">Lab co-faculty: Dr. Thilagavathi<br>
+      E-mail: <a href="#">[official e-mail]</a><!-- ADD LINK: mailto:your-email --></p>
+    </aside>
+  </div>
+</div>
+
+<div class="banner" role="region" aria-label="Announcements">
+  <div><strong data-en="📢 Announcement" data-ta="📢 அறிவிப்பு">📢 Announcement</strong>
+  <span>Welcome to Computer Networks! Classes start <b>Mon 14 Dec 2026</b>. First lab, <b>Experiment 1 (Stop-and-Wait &amp; Sliding Window)</b>, on <b>Wed 16 Dec, IOT LAB</b>.</span>
+  <span id="nextDeadline" style="margin-left:auto;font-weight:700"></span></div>
+</div>
+
+<main id="main">
+
+<section aria-labelledby="tt-h">
+  <h2 class="sec" id="tt-h" data-en="Weekly Timetable" data-ta="வார கால அட்டவணை">Weekly Timetable</h2>
+  <p class="sub">Theory in <b>TBC211</b> · Practicals in <b>IOT LAB</b> · 3 theory hours + 2 lab hours per week</p>
+  <div class="tablewrap"><table class="tt">
+    <caption>III / VI / B – AIML · Computer Networks</caption>
+    <thead><tr><th scope="col">Day</th><th scope="col">P1 8.40–9.40</th><th scope="col">P2 9.40–10.40</th><th scope="col">P5–P6 1.30–3.30</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" style="background:#fff;color:var(--ink)">Monday</th><td class="cls">Theory · TBC211</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row" style="background:#fff;color:var(--ink)">Wednesday</th><td>—</td><td class="cls">Theory · TBC211</td><td class="lab">Lab · IOT LAB</td></tr>
+      <tr><th scope="row" style="background:#fff;color:var(--ink)">Thursday</th><td>—</td><td class="cls">Theory · TBC211</td><td>—</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes" aria-labelledby="co-h">
+  <h2 class="sec" id="co-h" data-en="Course Outcomes" data-ta="பாட விளைவுகள் (COs)">Course Outcomes</h2>
+  <p class="sub">On successful completion of the course, students will be able to:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">CO</th><th scope="col">Statement</th><th scope="col">Bloom level</th><th scope="col">Unit</th></tr></thead>
+    <tbody id="coBody"></tbody></table></div>
+  <h3 style="color:var(--navy);margin-top:22px">CO–PO / PSO mapping</h3>
+  <div class="tablewrap"><table id="poTable"></table></div>
+  <p class="note" style="margin-top:10px">S = Strong · M = Medium · L = Low · – = not mapped. Course objectives: networking basics; bridges, switches and Ethernet; routing methodologies; transmission protocols and QoS; application protocols.</p>
+</section>
+
+<!-- WORK PLAN -->
+<section id="workplan" aria-labelledby="wp-h">
+  <h2 class="sec" id="wp-h" data-en="Session-wise Lesson Plan" data-ta="அமர்வு வாரியான பாடத் திட்டம்">Session-wise Lesson Plan</h2>
+  <p class="sub" id="wpStats">From the Course Delivery Plan · Theory in TBC211 (Mon P1, Wed P2, Thu P2). The next class is highlighted.</p>
+  <div id="unitFilter" role="group" aria-label="Filter by unit" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">#</th><th scope="col">Date</th><th scope="col">Unit</th><th scope="col">Topic (1 h)</th><th scope="col">CO</th><th scope="col">T-L method</th></tr></thead>
+    <tbody id="wpBody"></tbody></table></div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" aria-labelledby="cal-h">
+  <h2 class="sec" id="cal-h" data-en="Calendar & Key Dates" data-ta="முக்கிய தேதிகள்">Calendar &amp; Key Dates</h2>
+  <p class="sub">Milestones from the Course Delivery Plan. CAT dates will be added once AVIT announces them.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Covers</th><th scope="col">Status</th></tr></thead>
+    <tbody id="calBody"></tbody></table></div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials" aria-labelledby="mat-h">
+  <h2 class="sec" id="mat-h" data-en="Learning Materials" data-ta="கற்றல் பொருட்கள்">Learning Materials</h2>
+  <p class="sub">Notes, slides, videos and a quick self-check quiz for every unit.</p>
+  <div class="grid" id="matGrid"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Text books &amp; references</h3>
+    <ul>
+      <li>T1. Behrouz A. Forouzan, <i>Data Communication and Networking</i>, Tata McGraw-Hill.</li>
+      <li>T2. Andrew S. Tanenbaum, David J. Wetherall, <i>Computer Networks</i>, Pearson Education.</li>
+      <li>R1. William Stallings, <i>Data and Computer Communication</i>, Pearson Education.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs" aria-labelledby="lab-h">
+  <h2 class="sec" id="lab-h" data-en="Labs & Experiments" data-ta="ஆய்வக சோதனைகள்">Labs &amp; Experiments</h2>
+  <p class="sub">IOT LAB · Wednesday 1.30–3.30 · 12 experiments + 3 review sessions = 30 hours · Bring your observation notebook and record every week.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Ex.</th><th scope="col">Experiment</th><th scope="col">CO</th><th scope="col">Tools</th><th scope="col">Date</th><th scope="col">Hours</th></tr></thead>
+    <tbody id="labBody"></tbody></table></div>
+  <p class="note" style="margin-top:10px">🔒 Lab safety &amp; ethics: run scans and packet captures only on the lab network, never on public or college production networks without permission. Save code to your own GitHub repository (<a href="#">lab template</a><!-- ADD LINK -->).</p>
+</section>
+
+<!-- TAMIL CORNER -->
+<section id="tamil" aria-labelledby="ta-h" lang="ta">
+  <h2 class="sec" id="ta-h">தமிழ் மூலை · Tamil Corner</h2>
+  <p class="sub">ஒவ்வொரு அலகின் எளிய தமிழ் சுருக்கம். தொழில்நுட்பச் சொற்கள் ஆங்கிலத்திலேயே உள்ளன. <span class="draft" lang="en">AI draft: faculty review pending</span></p>
+  <div id="taUnits"></div>
+  <h3 style="color:var(--navy)">சொற்களஞ்சியம் · Glossary</h3>
+  <div class="tablewrap"><table style="min-width:420px">
+    <thead><tr><th scope="col" lang="en">English term</th><th scope="col">தமிழ்</th></tr></thead>
+    <tbody id="glossBody"></tbody></table></div>
+</section>
+
+<!-- ASSESSMENT -->
+<section id="assessment" aria-labelledby="as-h">
+  <h2 class="sec" id="as-h" data-en="Assessment" data-ta="மதிப்பீடு">Assessment</h2>
+  <p class="sub">Weightages follow VMRF regulations. <!-- ADD: insert official weightage --></p>
+  <div class="grid">
+    <div class="card"><h3>📝 Continuous Assessment Tests</h3><p>CAT-1 (Units I–II) and CAT-2 (Units III–IV), written, CO-mapped questions across Bloom levels.</p></div>
+    <div class="card"><h3>🧪 Practical assessment</h3><p>Weekly observation and record, model practical exam (week 14), viva voce.</p></div>
+    <div class="card"><h3>💡 Assignments &amp; quizzes</h3><p>Assignment 1: subnetting worksheet (CO3). Assignment 2: TCP vs UDP Wireshark analysis (CO4). Unit-end quizzes.</p></div>
+    <div class="card"><h3>🎓 End-semester exam</h3><p>Theory and practical examinations as per the university schedule.</p></div>
+  </div>
+  <h3 style="color:var(--navy);margin-top:20px">Lab record rubric</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Criterion</th><th scope="col">Excellent (3)</th><th scope="col">Good (2)</th><th scope="col">Needs work (1)</th></tr></thead>
+    <tbody>
+      <tr><td>Aim &amp; algorithm</td><td>Clear, complete, correct</td><td>Minor gaps</td><td>Incomplete</td></tr>
+      <tr><td>Code / simulation</td><td>Runs correctly, well commented</td><td>Runs with minor issues</td><td>Does not run</td></tr>
+      <tr><td>Output &amp; analysis</td><td>Output verified and interpreted</td><td>Output shown, little analysis</td><td>No output</td></tr>
+      <tr><td>Viva</td><td>Explains concepts confidently</td><td>Partial understanding</td><td>Unable to explain</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="ct-h">
+  <h2 class="sec" id="ct-h" data-en="Contact & Support" data-ta="தொடர்பு">Contact &amp; Support</h2>
+  <div class="grid">
+    <div class="card"><h3>Faculty</h3><p>Dr. S. Pitchumani Angayarkanni<br>Professor, Dept. of CSE, AVIT<br>E-mail: <a href="#">[official e-mail]</a><!-- ADD LINK --></p></div>
+    <div class="card"><h3>Office hours</h3><p>[Day, time, room]<!-- ADD --><br>Doubt-clearing also after Wednesday lab.</p></div>
+    <div class="card"><h3>Online classroom</h3><ul class="links">
+      <li><a href="#"><span class="ico" aria-hidden="true">🏫</span>LMS / Google Classroom</a><!-- ADD LINK --></li>
+      <li><a href="#"><span class="ico" aria-hidden="true">💬</span>Class announcement group</a><!-- ADD LINK --></li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 Dr. S. Pitchumani Angayarkanni · Dept. of CSE, AVIT, VMRF (DU) · Built with AI assistance (Claude) · Last updated 15 Dec 2026
+</footer>
+
+<script>
+/* ===== EDIT YOUR COURSE DATA HERE ===== */
+const COS = [
+  ["CO1","Learn the fundamentals of networks and different types of OSI layers.","Understand","I"],
+  ["CO2","Learn the different Ethernet, wireless networks, switching and bridging concepts.","Understand","II"],
+  ["CO3","Design solutions for complex routing methods and different multicast routing techniques.","Apply","III"],
+  ["CO4","Learn the concepts of different protocols for transmission and study the quality of service for TCP.","Analyse","IV"],
+  ["CO5","Learn different types of application protocols and their architecture.","Analyse","V"]
+];
+const PO_HEAD = ["PO1","PO2","PO3","PO4","PO5","PO6","PO7","PO8","PO9","PO10","PO11","PO12","PSO1","PSO2","PSO3"];
+const PO = {
+  CO1:"S M L S M - - - - - - S M M M", CO2:"S M L M S - - - - - - M M M M",
+  CO3:"S S S S M - - - - - - M M M M", CO4:"S S S S S - - - - - - M M M S",
+  CO5:"S M M M M - - - - - - M M M S"
+};
+const SESSIONS = [
+[
+"2026-12-14",
+"I",
+"Building a network",
+"CO1",
+"Flipped classroom"
+],
+[
+"2026-12-16",
+"I",
+"Requirements of a network",
+"CO1",
+"Interactive lecture"
+],
+[
+"2026-12-17",
+"I",
+"Layering and protocols",
+"CO1",
+"Interactive lecture"
+],
+[
+"2026-12-21",
+"I",
+"Internet Architecture",
+"CO1",
+"Concept mapping"
+],
+[
+"2026-12-23",
+"I",
+"Network software",
+"CO1",
+"Interactive lecture"
+],
+[
+"2027-01-04",
+"I",
+"Performance; Link layer services",
+"CO1",
+"Numerical problem solving"
+],
+[
+"2027-01-06",
+"I",
+"Framing",
+"CO1",
+"Think-pair-share"
+],
+[
+"2027-01-07",
+"I",
+"Error Detection",
+"CO1",
+"Problem solving: CRC by hand"
+],
+[
+"2027-01-11",
+"I",
+"Flow control",
+"CO1",
+"Interactive lecture + unit quiz"
+],
+[
+"2027-01-13",
+"II",
+"Introduction – Link-Layer Addressing",
+"CO2",
+"Flipped classroom"
+],
+[
+"2027-01-14",
+"II",
+"DLC Services",
+"CO2",
+"Interactive lecture"
+],
+[
+"2027-01-18",
+"II",
+"Data-Link Layer Protocols",
+"CO2",
+"Interactive lecture"
+],
+[
+"2027-01-20",
+"II",
+"HDLC",
+"CO2",
+"Packet Tracer demo"
+],
+[
+"2027-01-21",
+"II",
+"PPP",
+"CO2",
+"Interactive lecture"
+],
+[
+"2027-01-25",
+"II",
+"Media Access Control",
+"CO2",
+"Interactive lecture"
+],
+[
+"2027-01-27",
+"II",
+"Wired LANs: Ethernet",
+"CO2",
+"Jigsaw: MAC protocols"
+],
+[
+"2027-01-28",
+"II",
+"Wireless LANs – Introduction – IEEE 802.11",
+"CO2",
+"Case study: campus Wi-Fi"
+],
+[
+"2027-01-28",
+"II",
+"Bluetooth – Connecting Devices",
+"CO2",
+"Interactive lecture + unit quiz"
+],
+[
+"2027-02-10",
+"III",
+"Network Layer Services",
+"CO3",
+"Flipped classroom"
+],
+[
+"2027-02-10",
+"III",
+"Packet switching",
+"CO3",
+"Interactive lecture"
+],
+[
+"2027-02-11",
+"III",
+"Performance – IPv4 Addresses",
+"CO3",
+"Subnetting drill"
+],
+[
+"2027-02-15",
+"III",
+"Forwarding of IP Packets",
+"CO3",
+"Packet Tracer demo"
+],
+[
+"2027-02-17",
+"III",
+"Network Layer Protocols: IP",
+"CO3",
+"Interactive lecture"
+],
+[
+"2027-02-17",
+"III",
+"ICMPv4",
+"CO3",
+"Wireshark capture"
+],
+[
+"2027-02-18",
+"III",
+"Unicast Routing Algorithms",
+"CO3",
+"Problem-based learning"
+],
+[
+"2027-02-22",
+"III",
+"Unicast Routing Protocols (RIP, OSPF, BGP) – Multicasting Basics",
+"CO3",
+"Case comparison: RIP/OSPF/BGP"
+],
+[
+"2027-02-22",
+"III",
+"IPv6 Addressing – IPv6 Protocol",
+"CO3",
+"Think-pair-share + unit quiz"
+],
+[
+"2027-02-24",
+"IV",
+"Overview of Transport layer",
+"CO4",
+"Flipped classroom"
+],
+[
+"2027-02-24",
+"IV",
+"UDP",
+"CO4",
+"Live demo: netcat"
+],
+[
+"2027-02-25",
+"IV",
+"Reliable byte stream (TCP)",
+"CO4",
+"Interactive lecture"
+],
+[
+"2027-03-01",
+"IV",
+"Connection management",
+"CO4",
+"Role play: 3-way handshake"
+],
+[
+"2027-03-01",
+"IV",
+"Flow control",
+"CO4",
+"Interactive lecture"
+],
+[
+"2027-03-03",
+"IV",
+"Retransmission – TCP Congestion control",
+"CO4",
+"Simulation analysis"
+],
+[
+"2027-03-04",
+"IV",
+"Congestion avoidance (DECbit, RED)",
+"CO4",
+"Interactive lecture"
+],
+[
+"2027-03-08",
+"IV",
+"QoS",
+"CO4",
+"Case study: video streaming"
+],
+[
+"2027-03-08",
+"IV",
+"Application requirements",
+"CO4",
+"Interactive lecture + unit quiz"
+],
+[
+"2027-03-22",
+"V",
+"Traditional applications – Electronic Mail architecture",
+"CO5",
+"Flipped classroom"
+],
+[
+"2027-03-22",
+"V",
+"SMTP",
+"CO5",
+"Wireshark: SMTP session"
+],
+[
+"2027-03-24",
+"V",
+"POP3 and IMAP",
+"CO5",
+"Interactive lecture"
+],
+[
+"2027-03-25",
+"V",
+"MIME",
+"CO5",
+"Interactive lecture"
+],
+[
+"2027-03-25",
+"V",
+"HTTP",
+"CO5",
+"Live demo: browser dev tools"
+],
+[
+"2027-03-29",
+"V",
+"Web Services",
+"CO5",
+"Interactive lecture"
+],
+[
+"2027-03-31",
+"V",
+"DNS",
+"CO5",
+"Demo: nslookup / dig"
+],
+[
+"2027-04-01",
+"V",
+"SNMP – Network management concepts",
+"CO5",
+"Interactive lecture"
+],
+[
+"2027-04-01",
+"V",
+"SNMP – SMI, MIB and SNMP PDUs",
+"CO5",
+"Interactive lecture + unit quiz"
+]
+];
+const LABS = [
+[
+"1",
+"Implementation of Stop-and-Wait and Sliding Window protocols",
+"CO1, CO2",
+"C / Java",
+"2026-12-16",
+"2 h: setup + execution"
+],
+[
+"2",
+"Study of Socket Programming and Client–Server model",
+"CO4",
+"C / Java / Python",
+"2026-12-23",
+"2 h: setup + execution"
+],
+[
+"3",
+"Simulation of ARP / RARP protocols",
+"CO2, CO3",
+"Python sockets",
+"2027-01-06",
+"2 h: setup + execution"
+],
+[
+"4",
+"Simulation of PING and TRACEROUTE commands",
+"CO3",
+"Python / C",
+"2027-01-13",
+"2 h: setup + execution"
+],
+[
+"5",
+"Study of Network Simulator (NS) and simulation of Congestion Control algorithms",
+"CO4",
+"NS-2 / NS-3",
+"2027-01-20",
+"2 h: setup + execution"
+],
+[
+"6",
+"Simple TCP/IP Client–Server communication",
+"CO4",
+"Java / Python",
+"2027-01-27",
+"2 h: setup + execution"
+],
+[
+"Review",
+"Experiments 1–6: verification and troubleshooting",
+"—",
+"Lab record, viva",
+"2027-01-29",
+"2 h: practice + validation"
+],
+[
+"7",
+"UDP Echo Client–Server communication",
+"CO4",
+"Java / Python",
+"2027-02-10",
+"2 h: setup + execution"
+],
+[
+"8",
+"Half-Duplex Chat using TCP/IP",
+"CO4",
+"Java / Python",
+"2027-02-17",
+"2 h: setup + execution"
+],
+[
+"9",
+"Full-Duplex Chat using TCP/IP",
+"CO4",
+"Java / Python",
+"2027-02-24",
+"2 h: setup + execution"
+],
+[
+"10",
+"Simulation of Distance Vector / Link State routing algorithm",
+"CO3",
+"Python / NS",
+"2027-03-03",
+"2 h: setup + execution"
+],
+[
+"Review",
+"Experiments 7–10: integrated testing and debugging",
+"—",
+"Lab record, viva",
+"2027-03-05",
+"2 h: practice + validation"
+],
+[
+"11",
+"Performance evaluation of routing protocols using a simulation tool",
+"CO3",
+"NS-2 / NS-3",
+"2027-03-24",
+"2 h: setup + execution"
+],
+[
+"Review",
+"Experiments 11–12: simulation practice and record verification",
+"—",
+"Lab record, viva",
+"2027-03-30",
+"2 h: practice + validation"
+],
+[
+"12",
+"Simulation of error-correction code (CRC)",
+"CO1",
+"Python / C",
+"2027-03-31",
+"2 h: setup + execution"
+]
+];
+const EVENTS = [
+[
+"2026-12-14",
+"First theory class (Unit I begins)",
+"—",
+"From delivery plan"
+],
+[
+"2026-12-16",
+"First lab: Experiment 1",
+"IOT LAB",
+"From delivery plan"
+],
+[
+"2027-01-11",
+"Unit I completed",
+"CO1",
+"From delivery plan"
+],
+[
+"2027-01-28",
+"Unit II completed",
+"CO2",
+"From delivery plan"
+],
+[
+"2027-01-29",
+"Lab review: Experiments 1–6",
+"Practice + validation",
+"From delivery plan"
+],
+[
+"2027-02-22",
+"Unit III completed",
+"CO3",
+"From delivery plan"
+],
+[
+"2027-03-05",
+"Lab review: Experiments 7–10",
+"Practice + validation",
+"From delivery plan"
+],
+[
+"2027-03-08",
+"Unit IV completed",
+"CO4",
+"From delivery plan"
+],
+[
+"2027-03-30",
+"Lab review: Experiments 11–12 + record verification",
+"Lab record",
+"From delivery plan"
+],
+[
+"2027-04-01",
+"Unit V completed · last theory class",
+"CO5",
+"From delivery plan"
+],
+[
+"TBA",
+"CAT-1 (Units I–II)",
+"CO1–CO2",
+"To be announced"
+],
+[
+"TBA",
+"CAT-2 (Units III–IV)",
+"CO3–CO4",
+"To be announced"
+],
+[
+"TBA",
+"End-semester theory & practical exams",
+"All units",
+"As per university"
+]
+];
+const MAT = [
+  ["I","Fundamentals & Link Layer","Layering, Internet architecture, performance, framing, error detection, flow control."],
+  ["II","Data-Link Layer & Media Access","Addressing, HDLC, PPP, MAC, Ethernet, IEEE 802.11, Bluetooth, connecting devices."],
+  ["III","Network Layer","Packet switching, IPv4, forwarding, IP/ICMP, routing, multicasting, IPv6."],
+  ["IV","Transport Layer","UDP, TCP, connection management, flow and congestion control, DECbit, RED, QoS."],
+  ["V","Application Layer","SMTP, POP3, IMAP, MIME, HTTP, web services, DNS, SNMP."]
+];
+const TA = [
+  ["அலகு I · வலையமைப்பின் அடிப்படைகள் & Link Layer","கணினி வலையமைப்பு (Computer Network) என்பது தகவலைப் பகிர்ந்துகொள்ள இணைக்கப்பட்ட சாதனங்களின் தொகுப்பு. வலையமைப்பை உருவாக்கத் தேவையான அம்சங்கள், அடுக்கு முறை (Layering) மற்றும் நெறிமுறைகள் (Protocols) பற்றி இந்த அலகில் கற்கிறோம். இணையக் கட்டமைப்பு (Internet Architecture), Bandwidth, Latency போன்ற செயல்திறன் அளவீடுகள் விளக்கப்படுகின்றன. Link Layer-இல் Framing, பிழை கண்டறிதல் (Error Detection), ஓட்டக் கட்டுப்பாடு (Flow Control) ஆகியவை முக்கியம்."],
+  ["அலகு II · Data-Link Layer & ஊடக அணுகல்","ஒவ்வொரு சாதனத்திற்கும் ஒரு Link-layer முகவரி (MAC Address) உண்டு. HDLC, PPP போன்ற நெறிமுறைகள் இரண்டு முனைகளுக்கு இடையே தரவை நம்பகமாக அனுப்புகின்றன. பல சாதனங்கள் ஒரே ஊடகத்தைப் பகிரும்போது Media Access Control மோதல்களைத் தவிர்க்கிறது. Ethernet என்பது கம்பி வழி LAN; IEEE 802.11 (Wi-Fi), Bluetooth ஆகியவை கம்பியில்லா வலையமைப்புகள். Hub, Switch, Bridge போன்ற இணைப்புச் சாதனங்களின் பங்கையும் அறிகிறோம்."],
+  ["அலகு III · Network Layer","Network Layer தரவுப் பொதிகளை (Packets) மூலத்திலிருந்து இலக்கு வரை கொண்டு செல்கிறது. IPv4 முகவரிகள், Subnetting, IP பொதிகளை முன்னனுப்புதல் (Forwarding) ஆகியவை முக்கியக் கருத்துகள். ICMP பிழைச் செய்திகளை அனுப்புகிறது; Ping கட்டளை இதைப் பயன்படுத்துகிறது. Distance Vector, Link State போன்ற Routing வழிமுறைகள் சிறந்த பாதையைக் கண்டறிகின்றன. Multicasting மற்றும் IPv6 முகவரியிடலையும் கற்கிறோம்."],
+  ["அலகு IV · Transport Layer","Transport Layer இரண்டு பயன்பாடுகளுக்கு (Processes) இடையே தரவை வழங்குகிறது. UDP வேகமானது, ஆனால் தரவு சென்றடைந்ததை உறுதிப்படுத்தாது; TCP நம்பகமான, வரிசைப்படுத்தப்பட்ட தரவு ஓட்டத்தை வழங்குகிறது. TCP இணைப்பு மேலாண்மை (Three-way Handshake), ஓட்டக் கட்டுப்பாடு, மறு அனுப்புதல் (Retransmission) ஆகியவற்றைக் கையாள்கிறது. நெரிசல் கட்டுப்பாடு (Congestion Control), DECbit, RED முறைகள் வலையமைப்பு நெரிசலைத் தவிர்க்கின்றன. சேவைத் தரம் (QoS) பயன்பாடுகளின் தேவைகளைப் பூர்த்தி செய்கிறது."],
+  ["அலகு V · Application Layer","பயனர் நேரடியாகப் பயன்படுத்தும் சேவைகள் இந்த அடுக்கில் உள்ளன. மின்னஞ்சல் அனுப்ப SMTP, பெற POP3 / IMAP, இணைப்புகளுக்கு (Attachments) MIME பயன்படுகின்றன. HTTP இணையப் பக்கங்களைப் பெற்றுத் தருகிறது; Web Services பயன்பாடுகளை ஒன்றோடொன்று இணைக்கின்றன. DNS டொமைன் பெயரை IP முகவரியாக மாற்றுகிறது. SNMP வலையமைப்புச் சாதனங்களைக் கண்காணித்து நிர்வகிக்கிறது."]
+];
+const GLOSS = [["Network","வலையமைப்பு"],["Protocol","நெறிமுறை"],["Layer","அடுக்கு"],["Packet","தரவுப் பொதி"],["Address","முகவரி"],["Router","வழிச்செலுத்தி"],["Error detection","பிழை கண்டறிதல்"],["Flow control","ஓட்டக் கட்டுப்பாடு"],["Congestion","நெரிசல்"],["Wireless","கம்பியில்லா"]];
+/* ===== END OF EDITABLE DATA ===== */
+
+const $ = id => document.getElementById(id);
+const fmt = d => d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+$('coBody').innerHTML = COS.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td><span class="bloom">${c[2]}</span></td><td>Unit ${c[3]}</td></tr>`).join('');
+$('poTable').innerHTML = `<thead><tr><th scope="col">CO</th>${PO_HEAD.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>`+
+  Object.entries(PO).map(([k,v])=>`<tr><th scope="row" style="background:#fff;color:var(--ink)">${k}</th>${v.split(' ').map(x=>`<td class="lvl ${x==='-'?'':x}">${x==='-'?'–':x}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+const today=new Date();today.setHours(0,0,0,0);
+const dd=s=>{const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});};
+const nextIdx=SESSIONS.findIndex(s=>new Date(s[0]+'T00:00:00')>=today);
+function drawWP(u){ $('wpBody').innerHTML=SESSIONS.map((s,i)=>(u&&s[1]!==u)?'':`<tr${i===nextIdx?' style="outline:3px solid var(--saffron);background:#FFF4E5" aria-current="date"':''}><td>${i+1}</td><td style="white-space:nowrap">${dd(s[0])}</td><td>Unit ${s[1]}</td><td>${s[2]}${i===nextIdx?' <span class="bloom">Next class</span>':''}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`).join(''); }
+$('unitFilter').innerHTML=['All','I','II','III','IV','V'].map(u=>`<button type="button" class="lang" style="background:${u==='All'?'var(--navy);color:#fff':'var(--ice)'}" data-u="${u}" aria-pressed="${u==='All'}">${u==='All'?'All units':'Unit '+u}</button>`).join('');
+$('unitFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $('unitFilter').querySelectorAll('button').forEach(x=>{const on=x===b;x.style.background=on?'var(--navy)':'var(--ice)';x.style.color=on?'#fff':'#000';x.setAttribute('aria-pressed',on);});
+  drawWP(b.dataset.u==='All'?null:b.dataset.u);});
+drawWP(null);
+$('wpStats').textContent=`${SESSIONS.length} theory sessions (${SESSIONS.length} h) + ${LABS.reduce((n,l)=>n+2,0)} lab hours · From the Course Delivery Plan · Theory in TBC211 (Mon P1, Wed P2, Thu P2). The next class is highlighted.`;
+$('labBody').innerHTML = LABS.map(l=>`<tr${l[0]==='Review'?' class="exam"':''}><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td style="white-space:nowrap">${dd(l[4])}</td><td>${l[5]}</td></tr>`).join('');
+$('calBody').innerHTML = EVENTS.map(e=>`<tr><td>${e[0]==='TBA'?'TBA':dd(e[0])}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]==='To be announced'?'<i>To be announced</i>':e[3]}</td></tr>`).join('');
+$('matGrid').innerHTML = MAT.map(m=>`<article class="card"><span class="unit-no">UNIT ${m[0]}</span><h3>${m[1]}</h3><p style="margin:0;color:var(--muted)">${m[2]}</p>
+  <ul class="links">
+    <li><a href="#"><span class="ico" aria-hidden="true">📄</span>Lecture notes (PDF)</a><!-- ADD LINK --></li>
+    <li><a href="#"><span class="ico" aria-hidden="true">📊</span>Slides</a><!-- ADD LINK --></li>
+    <li><a href="#"><span class="ico" aria-hidden="true">▶️</span>Video lecture</a><!-- ADD LINK --></li>
+    <li><a href="#"><span class="ico" aria-hidden="true">✅</span>Self-check quiz</a><!-- ADD LINK --></li>
+  </ul></article>`).join('');
+$('taUnits').innerHTML = TA.map(t=>`<div class="ta-unit"><h3>${t[0]}</h3><p style="margin:0">${t[1]}</p></div>`).join('');
+$('glossBody').innerHTML = GLOSS.map(g=>`<tr><td lang="en">${g[0]}</td><td>${g[1]}</td></tr>`).join('');
+
+// Next deadline banner
+(function(){
+  const next=EVENTS.filter(e=>e[0]!=='TBA'&&new Date(e[0])>=today)[0];
+  if(next){const days=Math.round((new Date(next[0]+'T00:00:00')-today)/86400000);
+    $('nextDeadline').textContent=`⏳ Next: ${next[1]} · ${dd(next[0])} (${days===0?'today':days+' day'+(days>1?'s':'')+' left'})`;}})();
+
+// English / Tamil toggle for headings and menu
+let ta=false;
+$('langBtn').addEventListener('click',()=>{ta=!ta;
+  document.querySelectorAll('[data-ta]').forEach(el=>{el.textContent=ta?el.dataset.ta:el.dataset.en;el.lang=ta?'ta':'en';});
+  const b=$('langBtn');b.textContent=ta?'English':'தமிழ்';b.setAttribute('aria-pressed',ta);
+  b.setAttribute('aria-label',ta?'Switch headings to English':'Switch headings to Tamil');});
+</script>
+</body>
+</html>
